@@ -116,10 +116,14 @@ const translations = {
         contact_subtitle: "هل لديك فكرة مشروع في Arduino أو الذكاء الاصطناعي أو تطبيقات Flutter؟ يسعدني التعاون معك دائماً.",
         contact_phone_label: "الهاتف وواتساب",
         contact_email_label: "البريد الإلكتروني",
+        tag_personal: "شخصي",
+        tag_work: "للعمل",
         contact_linkedin_label: "لينكد إن (LinkedIn)",
+        contact_tiktok_label: "تيك توك (TikTok)",
+        contact_telegram_label: "تيليجرام (Telegram)",
         contact_social_label: "اليوزر نيم الموحد",
         direct_msg_title: "أرسل رسالة مباشرة",
-        direct_msg_subtitle: "املأ النموذج وسيتم فتح بريدك الإلكتروني برسالة جاهزة فورياً:",
+        direct_msg_subtitle: "املأ النموذج وسيتم فتح واتساب على رقم العمل برسالتك جاهزة للإرسال:",
         btn_send_msg: "إرسال الرسالة",
 
         // Mobile bottom navigation
@@ -242,10 +246,14 @@ const translations = {
         contact_subtitle: "Have an innovative project idea in Arduino, AI, or Flutter? I am always excited to collaborate and build impactful solutions.",
         contact_phone_label: "Phone & WhatsApp",
         contact_email_label: "Email Address",
+        tag_personal: "Personal",
+        tag_work: "Work",
         contact_linkedin_label: "LinkedIn Profile",
+        contact_tiktok_label: "TikTok",
+        contact_telegram_label: "Telegram",
         contact_social_label: "Unified Handle",
         direct_msg_title: "Send a Direct Message",
-        direct_msg_subtitle: "Fill out the form below and it will compose an email ready to send instantly:",
+        direct_msg_subtitle: "Fill out the form and WhatsApp will open on my work number with your message ready to send:",
         btn_send_msg: "Send Message",
 
         // Mobile bottom navigation
@@ -912,8 +920,8 @@ function setLanguage(lang) {
 
     // Document Title
     document.title = (lang === 'en')
-        ? "Eslam Al-Bialy | IoT, Embedded Systems & Flutter Developer"
-        : "إسلام البيلي | مطور أنظمة مدمجة، إنترنت الأشياء و Flutter";
+        ? "Eslam El Baily (إسلام البيلي) | IoT, Embedded Systems & Flutter Developer"
+        : "إسلام البيلي (Eslam El Baily) | مطور أنظمة مدمجة، إنترنت الأشياء و Flutter";
 
     // Re-render project cards dynamically with 100% pure active language
     renderProjects(activeFilter);
@@ -1255,16 +1263,21 @@ function handleFormSubmit(e) {
 
     if (!name || !subject || !message) return;
 
-    const emailTo = "eslamelbialy735@gmail.com";
-    const mailtoSubject = encodeURIComponent(`[Portfolio Contact] ${subject} - from ${name}`);
-    const mailtoBody = encodeURIComponent(`Name: ${name}\n\nProject / Inquiry Details:\n${message}\n\nSent via Eslam Al-Bialy Portfolio`);
+    const WORK_WHATSAPP = "201042174147";
+    const text = (currentLang === 'en')
+        ? `Hello Eslam, I'm ${name}.\n\nSubject: ${subject}\n\n${message}\n\n— Sent from your portfolio website`
+        : `السلام عليكم يا إسلام، أنا ${name}.\n\nالموضوع: ${subject}\n\n${message}\n\n— مرسلة من موقعك الشخصي`;
+    const url = `https://wa.me/${WORK_WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-    window.location.href = `mailto:${emailTo}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const win = window.open(url, '_blank');
+    if (win) { win.opener = null; }
+    else { window.location.href = url; } // popup blocked (some mobile browsers)
 
-    const sentToast = (currentLang === 'en')
-        ? "Opening email client with your message..."
-        : "جاري فتح برنامج البريد الإلكتروني برسالتك...";
-    showToast(sentToast);
+    showToast((currentLang === 'en')
+        ? "Opening WhatsApp with your message..."
+        : "جاري فتح واتساب برسالتك...");
+
+    e.target.reset();
 }
 
 // ==========================================
