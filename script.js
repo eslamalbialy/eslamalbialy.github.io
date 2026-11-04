@@ -1673,3 +1673,29 @@ document.addEventListener('DOMContentLoaded', () => {
         init();
     }
 })();
+
+// ==========================================
+// Scroll hint: faint arrow while there is more content below
+// ==========================================
+(function () {
+    const hint = document.getElementById('scroll-hint');
+    if (!hint) return;
+    let ticking = false;
+    function update() {
+        ticking = false;
+        const doc = document.documentElement;
+        const remaining = doc.scrollHeight - (window.pageYOffset + window.innerHeight);
+        hint.classList.toggle('is-visible', remaining > 140);
+    }
+    function schedule() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    hint.addEventListener('click', function () {
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.75), behavior: 'smooth' });
+    });
+    schedule();
+})();
