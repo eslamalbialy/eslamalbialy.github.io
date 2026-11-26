@@ -74,11 +74,12 @@ const translations = {
         projects_tag: "معرض الإنجازات",
         projects_title_1: "أبرز",
         projects_title_2: "المشاريع المبتكرة",
-        projects_subtitle: "استكشف 9 مشاريع عملية قمت بتصميم دوائرها وبرمجتها واختبارها على أرض الواقع.",
-        filter_all: "جميع المشاريع (9)",
+        projects_subtitle: "استكشف 10 مشاريع عملية قمت بتصميم دوائرها وبرمجتها واختبارها على أرض الواقع.",
+        filter_all: "جميع المشاريع (10)",
         filter_iot: "إنترنت الأشياء و Arduino (6)",
         filter_deci: "مبادرة أشبال مصر DECI (1)",
         filter_flutter: "تطبيقات الموبايل Flutter (2)",
+        filter_web: "تطبيقات الويب (1)",
 
         // Morse Lab Section
         morse_tag: "تجربة تفاعلية حية",
@@ -204,11 +205,12 @@ const translations = {
         projects_tag: "Portfolio Showcase",
         projects_title_1: "Featured",
         projects_title_2: "Innovative Projects",
-        projects_subtitle: "Explore 9 hands-on engineering projects designed, wired, programmed, and tested in real hardware environments.",
-        filter_all: "All Projects (9)",
+        projects_subtitle: "Explore 10 hands-on engineering projects designed, wired, programmed, and tested in real hardware environments.",
+        filter_all: "All Projects (10)",
         filter_iot: "IoT & Arduino (6)",
         filter_deci: "DECI Initiative (1)",
         filter_flutter: "Flutter Apps (2)",
+        filter_web: "Web Apps (1)",
 
         // Morse Lab Section
         morse_tag: "Live Interactive Experiment",
@@ -677,8 +679,71 @@ const projectsList = [
             ],
             components: ["Flutter SDK", "Dart Language", "REST API Bridge", "Modern State Management", "Custom Health Gauge Painters"]
         }
+    },
+
+    // 10. Time Master Web App (PWA)
+    {
+        id: "time-master",
+        category: "web",
+        svgFile: "time-master.svg",
+        icon: "fas fa-hourglass-half",
+        badgeColor: "cyan",
+        badgeIcon: "fas fa-globe",
+        metricIcon: "fas fa-chart-line",
+        link: "https://time-master-ccc64.web.app",
+        ar: {
+            categoryName: "تطبيقات الويب و PWA",
+            metric: "مزامنة سحابية وتحليل إحصائي",
+            linkText: "Time Master",
+            title: "Time Master: تطبيق تنظيم الوقت وتحليل الإنتاجية",
+            summary: "تطبيق ويب تقدمي (PWA) متجاوب وعالي الأداء لتنظيم الوقت وتحليل الإنتاجية، مبني بـ HTML و CSS و JavaScript و TypeScript وتنسيق Tailwind CSS، مع تخزين ومزامنة سحابية عبر Firebase Firestore ورسوم إحصائية بمكتبة Recharts.",
+            tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Tailwind CSS", "Firebase Firestore", "Recharts", "PWA"],
+            modalTitle: "Time Master: تطبيق تنظيم الوقت وتحليل الإنتاجية",
+            modalSubtitle: "تطبيق ويب تقدمي (PWA) متجاوب مع مزامنة سحابية وإحصائيات تفاعلية",
+            overview: "قمت بتطوير تطبيق Time Master باستخدام لغات وتقنيات الـ Front-end مثل HTML و CSS و JavaScript مع TypeScript لضمان قوة وثبات الكود، وتنسيق الواجهات عبر Tailwind CSS. يعتمد التطبيق على نظام تخزين ومزامنة البيانات السحابية عبر Firebase Firestore، بينما تتولى مكتبة Recharts رسم وتحليل البيانات والإحصائيات. تمت كتابة المشروع بالكامل داخل محرر Visual Studio Code، وجُهّز ليعمل كتطبيق ويب تقدمي (PWA) متجاوب وعالي الأداء.",
+            features: [
+                "واجهات Front-end متجاوبة: مبنية بـ HTML و CSS و JavaScript مع TypeScript لثبات الكود، وتنسيق سريع وحديث عبر Tailwind CSS.",
+                "تخزين ومزامنة سحابية: حفظ البيانات ومزامنتها عبر Firebase Firestore لتكون متاحة دائماً.",
+                "رسوم وإحصائيات تفاعلية: تحليل البيانات وعرضها بمكتبة Recharts.",
+                "تطبيق ويب تقدمي (PWA): متجاوب وعالي الأداء ويعمل على الموبايل واللاب توب.",
+                "مطوّر بالكامل داخل محرر Visual Studio Code.",
+                "منشور وجاهز للاستخدام مباشرة: time-master-ccc64.web.app"
+            ],
+            components: ["HTML", "CSS", "JavaScript", "TypeScript", "Tailwind CSS", "Firebase Firestore", "Recharts", "Visual Studio Code", "Progressive Web App (PWA)"]
+        },
+        en: {
+            categoryName: "Web Apps & PWA",
+            metric: "Cloud Sync & Data Analytics",
+            linkText: "Time Master",
+            title: "Time Master: Time Management & Productivity Analytics App",
+            summary: "A responsive, high-performance Progressive Web App (PWA) for time management and productivity analytics, built with HTML, CSS, JavaScript and TypeScript, styled with Tailwind CSS, with cloud sync via Firebase Firestore and charts powered by Recharts.",
+            tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Tailwind CSS", "Firebase Firestore", "Recharts", "PWA"],
+            modalTitle: "Time Master: Time Management & Productivity Analytics App",
+            modalSubtitle: "Responsive Progressive Web App with cloud sync and interactive statistics",
+            overview: "I developed Time Master using core and advanced front-end technologies: HTML, CSS and JavaScript together with TypeScript for robust, stable code, with interfaces styled through Tailwind CSS. The app relies on Firebase Firestore for cloud data storage and sync, while the Recharts library draws and analyzes the data and statistics. The whole project was written in Visual Studio Code and prepared to run as a responsive, high-performance Progressive Web App (PWA).",
+            features: [
+                "Responsive Front-end Interfaces: Built with HTML, CSS and JavaScript plus TypeScript for code stability, styled quickly and cleanly with Tailwind CSS.",
+                "Cloud Storage & Sync: Data is saved and synchronized through Firebase Firestore so it is always available.",
+                "Interactive Charts & Statistics: Data analysis and visualization powered by Recharts.",
+                "Progressive Web App (PWA): Responsive and fast on both mobile and desktop.",
+                "Fully developed inside Visual Studio Code.",
+                "Live and ready to use: time-master-ccc64.web.app"
+            ],
+            components: ["HTML", "CSS", "JavaScript", "TypeScript", "Tailwind CSS", "Firebase Firestore", "Recharts", "Visual Studio Code", "Progressive Web App (PWA)"]
+        }
     }
 ];
+
+/**
+ * Renders the project title; if the project has a live link, the app name
+ * becomes a glowing, color-shifting link that opens in a new tab.
+ */
+function renderTitleWithLink(project, pData, text) {
+    if (!project.link || !pData.linkText || text.indexOf(pData.linkText) === -1) return text;
+    const openLabel = (currentLang === 'en') ? 'Open the app' : 'افتح التطبيق';
+    const anchor = `<a class="glow-link" href="${project.link}" target="_blank" rel="noopener noreferrer" title="${openLabel}" onclick="event.stopPropagation()">${pData.linkText}<i class="fas fa-arrow-up-right-from-square"></i></a>`;
+    return text.replace(pData.linkText, anchor);
+}
 
 // ==========================================
 // 3. MORSE CODE AUDIO & SIMULATOR ENGINE
@@ -984,7 +1049,7 @@ function renderProjects(filterCategory = 'all') {
                 <div class="project-metric">
                     <i class="${p.metricIcon}"></i> <span>${pData.metric}</span>
                 </div>
-                <h3 class="project-title">${pData.title}</h3>
+                <h3 class="project-title">${renderTitleWithLink(p, pData, pData.title)}</h3>
                 <p class="project-desc">${pData.summary}</p>
                 <div class="project-tags">
                     ${tagsHtml}
@@ -1041,8 +1106,9 @@ function openProjectModal(projectId) {
             </div>
             <div class="modal-title-group">
                 <span class="modal-cat-tag"><i class="fas fa-tag"></i> ${categoryLabel} ${pData.categoryName}</span>
-                <h2 class="modal-heading">${pData.modalTitle}</h2>
+                <h2 class="modal-heading">${renderTitleWithLink(project, pData, pData.modalTitle)}</h2>
                 <p class="modal-subheading">${pData.modalSubtitle}</p>
+                ${project.link ? `<a class="glow-link-btn" href="${project.link}" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> <span>${isEn ? 'Open the live app' : 'افتح التطبيق مباشرة'}</span> <i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
             </div>
         </div>
 
@@ -1590,7 +1656,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Project card -> open details sheet
             const card = e.target.closest('#projects-grid .project-card');
             if (card) {
-                if (e.target.closest('button')) return; // inline buttons already handle it
+                if (e.target.closest('button, a')) return; // inline buttons / links already handle it
                 openProjectModal(card.getAttribute('data-id'));
                 return;
             }

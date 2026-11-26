@@ -2909,6 +2909,7 @@ html[dir="ltr"] .timeline-marker.icon-marker {
     body.m-ready .projects-grid .project-card:nth-child(7){animation-delay:0.35s}
     body.m-ready .projects-grid .project-card:nth-child(8){animation-delay:0.40s}
     body.m-ready .projects-grid .project-card:nth-child(9){animation-delay:0.45s}
+    body.m-ready .projects-grid .project-card:nth-child(10){animation-delay:0.50s}
     body.m-ready .contact-info-grid .contact-card{animation:mRise .5s cubic-bezier(.2,.8,.2,1) backwards}
     body.m-ready .contact-info-grid .contact-card:nth-child(1){animation-delay:0.05s}
     body.m-ready .contact-info-grid .contact-card:nth-child(2){animation-delay:0.11s}
@@ -3076,3 +3077,74 @@ body.kb-open .scroll-hint { opacity: 0 !important; pointer-events: none; }
     .scroll-hint { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .scroll-hint i { animation: none; } }
+
+/* ==========================================
+   GLOWING COLOR-SHIFTING LIVE LINK (Time Master)
+   ========================================== */
+.glow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    padding-bottom: 1px;
+    border-bottom: 2px dashed currentColor;
+    animation: linkHueShift 5s linear infinite;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.glow-link i {
+    font-size: 0.6em;
+    animation: linkNudge 1.6s ease-in-out infinite;
+}
+.glow-link:hover {
+    transform: translateY(-1px) scale(1.04);
+    filter: brightness(1.25);
+}
+.glow-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+
+.glow-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: #070a13;
+    background: linear-gradient(120deg, #00f2fe, #00ff9d, #a855f7, #f472b6, #fbbf24, #00f2fe);
+    background-size: 300% 100%;
+    animation: btnGradientShift 4s linear infinite, btnGlowShift 4s linear infinite;
+    transition: transform 0.2s ease;
+}
+.glow-link-btn:hover { transform: translateY(-2px) scale(1.03); }
+.glow-link-btn i:last-child { font-size: 0.75em; }
+
+@keyframes linkHueShift {
+    0%   { color: #00f2fe; text-shadow: 0 0 8px rgba(0, 242, 254, 0.9), 0 0 20px rgba(0, 242, 254, 0.55); }
+    25%  { color: #00ff9d; text-shadow: 0 0 8px rgba(0, 255, 157, 0.9), 0 0 20px rgba(0, 255, 157, 0.55); }
+    50%  { color: #c084fc; text-shadow: 0 0 8px rgba(192, 132, 252, 0.9), 0 0 20px rgba(192, 132, 252, 0.55); }
+    75%  { color: #f472b6; text-shadow: 0 0 8px rgba(244, 114, 182, 0.9), 0 0 20px rgba(244, 114, 182, 0.55); }
+    100% { color: #00f2fe; text-shadow: 0 0 8px rgba(0, 242, 254, 0.9), 0 0 20px rgba(0, 242, 254, 0.55); }
+}
+@keyframes linkNudge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(2px, -2px); }
+}
+@keyframes btnGradientShift {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+@keyframes btnGlowShift {
+    0%   { box-shadow: 0 0 18px rgba(0, 242, 254, 0.65); }
+    25%  { box-shadow: 0 0 18px rgba(0, 255, 157, 0.65); }
+    50%  { box-shadow: 0 0 18px rgba(192, 132, 252, 0.65); }
+    75%  { box-shadow: 0 0 18px rgba(244, 114, 182, 0.65); }
+    100% { box-shadow: 0 0 18px rgba(0, 242, 254, 0.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glow-link, .glow-link i, .glow-link-btn { animation: none; }
+    .glow-link { color: var(--primary); }
+}
